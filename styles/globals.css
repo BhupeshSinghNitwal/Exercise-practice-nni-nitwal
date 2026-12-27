@@ -1,0 +1,10 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-white text-emerald-950 dark:bg-emerald-950 dark:text-emerald-50;}
+@layer components{
+.btn{@apply rounded-full bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-700;}
+.alt{@apply bg-orange-500 hover:bg-orange-600;}
+.box{@apply rounded-2xl border border-emerald-200 p-4 dark:border-emerald-800;}
+.in{@apply rounded-lg border border-emerald-300 bg-transparent px-3 py-2;}
+}
+@keyframes breathe{0%,100%{transform:scale(.6)}40%,60%{transform:scale(1)}}
+.breathe{animation:breathe 10s ease-in-out infinite}

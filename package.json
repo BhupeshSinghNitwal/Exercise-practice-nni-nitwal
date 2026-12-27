@@ -1,0 +1,26 @@
+{
+ "name": "yogafit-pro",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "postinstall": "node scripts/setup.mjs",
+  "dev": "next dev",
+  "build": "next build",
+  "start": "npx serve out"
+ },
+ "dependencies": {
+  "next": "^14.2.35",
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "@mediapipe/tasks-vision": "0.10.14",
+  "@capacitor/core": "^6.2.0",
+  "@capacitor/android": "^6.2.0",
+  "@capacitor-community/text-to-speech": "4.1.1"
+ },
+ "devDependencies": {
+  "tailwindcss": "3.4.17",
+  "postcss": "^8.4.47",
+  "autoprefixer": "^10.4.20",
+  "@capacitor/cli": "^6.2.0"
+ }
+}

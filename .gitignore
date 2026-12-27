@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+public/wasm
+public/models
+server/workouts.json
+android

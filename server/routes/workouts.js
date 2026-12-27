@@ -1,0 +1,10 @@
+const router=require('express').Router(),fs=require('fs'),path=require('path'),Workout=require('../models/Workout');
+const file=path.join(__dirname,'..','workouts.json');
+const read=()=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):[];
+router.get('/',async(req,res,next)=>{try{const id=String(req.query.deviceId||'');if(!id)return res.status(400).json({error:'deviceId required'});
+  res.json(process.env.MONGODB_URI?await Workout.find({deviceId:id}).limit(500):read().filter(w=>w.deviceId===id))}catch(e){next(e)}});
+router.post('/',async(req,res,next)=>{try{const b=req.body||{};if(!b.deviceId||!b.name)return res.status(400).json({error:'deviceId and name required'});
+  const w={deviceId:String(b.deviceId),name:String(b.name).slice(0,80),date:String(b.date).slice(0,10),reps:+b.reps||0,sec:+b.sec||0,cal:+b.cal||0};
+  if(process.env.MONGODB_URI)await Workout.create(w);else fs.writeFileSync(file,JSON.stringify([...read(),w]));
+  res.status(201).json(w)}catch(e){next(e)}});
+module.exports=router;
